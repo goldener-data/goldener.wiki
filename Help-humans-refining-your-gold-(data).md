@@ -20,11 +20,11 @@ To make annotation, people needs to understand what the presence of a class mean
 With this feature, Goldener aims to provide some illustration of the class leveraging the batch of reference data.
 
 * Input: 
-** Ref: the reference data
-** X: the number of images per class
+  * Ref: the reference data
+  * X: the number of images per class
 
-Output:
-** Ref samples: X images per class
+* Output:
+  * Ref samples: X images per class
 
 
 
