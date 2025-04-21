@@ -44,15 +44,15 @@ With this feature, Goldener aims to provide some illustration of the class lever
   2.2. n_biggest_size > 0: get the indices of the biggest annotations\
   2.3. n_average_size > 0: get the indices of the annotations around the median size
 
-4. Define features types depending on annotations:
-   * Image level only: image embedding vector
+4. Define features types depending on annotations:\
+   * Image level only: image embedding vector\
    * Pixel level: patch embedding vectors
 
 5. Compute the average embedding vector from all embedding vectors from annotations
 
-6. Sample from distance to average embedding vector:
-  5.1. n_closest > 0: get the image wise indices of the closest embedding vectors
-  5.2. n_biggest_size > 0: get the image indices of the biggest embedding vectors
+6. Sample from distance to average embedding vector:\
+  6.1. n_closest > 0: get the image wise indices of the closest embedding vectors\
+  6.2. n_biggest_size > 0: get the image indices of the biggest embedding vectors
 
 7. Remove duplicate
 
