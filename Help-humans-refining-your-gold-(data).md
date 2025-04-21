@@ -15,16 +15,48 @@ In this page we define some Goldener features providing annotation teams to bett
 
 ## Illustrate the class from samples
 
+### specification
+
 To make annotation, people needs to understand what the presence of a class means in terms aspect/pattern in the image. Depending on the target task, the simple presence of the pattern is not enough to trigger an annotation. In that case, people needs to apply some criteria to make sure the annotation is to be made.
 
 With this feature, Goldener aims to provide some illustration of the class leveraging the batch of reference data.
 
 * Input: 
-  * Ref: the reference data
-  * X: the number of images per class
+  * ref: the reference data
+  * roi: mask defining the region of interest of annotations
+  * n_smallest_size: int defining the number of images to sample starting from the smallest to biggest annotations
+  * n_biggest_size: int defining the number of images to sample starting from the biggest to smallest annotations
+  * n_average_size: int defining the number of images to sample starting from the median size among annotations and selecting to the difference then
+  * n_closest: int defining the number of images to sample starting from the closest to farthest from the average embedding vector
+  * n_farthest: int defining the number of images to sample starting from the farthest to closest from the average embedding vector
 
 * Output:
-  * Ref samples: X images per class
+  * Ref samples: the id of the selected samples
+
+### Algorithm design
+
+1. if annotation at the image level, go directly to 3
+
+2. Sample from annotation size:
+  2.1. n_smallest_size > 0: get the indices of the smallest annotations
+  2.2. n_biggest_size > 0: get the indices of the biggest annotations
+  2.3. n_average_size > 0: get the indices of the annotations around the median size
+
+3. Define features types depending on annotations:
+   * Image level only: image embedding vector
+   * Pixel level: patch embedding vectors
+
+4. Compute the average embedding vector from all embedding vectors from annotations
+
+5. Sample from distance to average embedding vector:
+  5.1. n_closest > 0: get the image wise indices of the closest embedding vectors
+  5.2. n_biggest_size > 0: get the image indices of the biggest embedding vectors
+
+6. Remove duplicate
+
+7. Return ids of sampled images
+
+
 
 
 
