@@ -39,7 +39,7 @@ With this feature, Goldener aims to provide some illustration of the class lever
 
 2. Filter out annotations outside of the roi location
 
-3. Sample from annotation size:
+3. Sample from annotation size:\n
   2.1. n_smallest_size > 0: get the indices of the smallest annotations
   2.2. n_biggest_size > 0: get the indices of the biggest annotations
   2.3. n_average_size > 0: get the indices of the annotations around the median size
