@@ -1,29 +1,3 @@
-# Annotation type
-
-Depending on the type of data and the task the type of annotation can be quite different, a bounding box for object detection in images and or a start and end timestamp for pattern detection in acoustic data. To serialize and deserialize them with the internal database it is thus requiring to know the format of annotation.
-
-## Image data
-
-ImageLabel\
-BoundingBox\
-Polygon\
-Mask\
-Keypoints
-
-# Annotation related field
-
-## Image data
-
-AnnotationId\
-ImageId\
-ImageSize\
-BoundingBox\
-Area\
-ConvexHull\
-Centroid\
-MeanIntensity\
-VarianceIntensity
-
 # Data related fields
 
 ## Image data
@@ -41,11 +15,43 @@ VectorDim\
 Label\
 AnnotationId\
 DataId\
-DataLabels\
+ImageHasLabels\
 MapPos\
 ImagePos\
 Closests\
 Model\
 DatastoreID
 
+# Annotation type
+
+## Image data
+
+ImageLabel\
+BoundingBox\
+Polygon\
+Mask\
+Keypoints
+
+# Annotation criteria
+
+SizeWith\
+SizeHeight\
+Area\
+Aspect\
+
+# Annotation related fields
+
+## Image data
+
+AnnotationId\
+SizeCriteria\
+AspectCriteria\
+ImageId\
+ImageSize\
+BoundingBox\
+Area\
+ConvexHull\
+Centroid\
+MeanIntensity\
+VarianceIntensity
 
