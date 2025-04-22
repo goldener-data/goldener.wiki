@@ -1,4 +1,4 @@
-# Security constraint: On premise offline usage
+# Security concerns: On premise offline usage
 
 The main motto of Goldener is to consider data as gold. In addition, some user of Goldener could be teams manipulating data from final users keeping the data property. Thus minimizing the risk of data leak appears to be critical for the users of Goldener.
 
@@ -6,7 +6,7 @@ Goldener is designed to be fully hosted by its users without any missing feature
 * It is fully designed to rely on tools accessible without licence cost or API call.
 * It is fully designed to work offline after the first deployment.
 
-# Speed constraint: Persistence and distribution
+# Speed optimization: Persistence and distribution
 
 Goldener is aiming be used on large scale data project. Extracting information or search from such dataset can be quite long depending on the targeted task.
 
@@ -17,3 +17,9 @@ One way to optimize the average speed of all features is to not compute multiple
 ## Distributed by design
 
 One way to optimize the time of a given feature is to distribute its computation on multiple devices. Thus, each Goldener feature is thought to leverage the whole available infrastructure provided by the user. This means as well that all features should be idempotent and the failures are handled taking distribution in consideration.
+
+## Processing pipeline serialization
+
+One way to optimize the average speed of a feature is to not initialize/train the same processing pipeline multiple times. Thus, in Goldener, all processing pipelines are must be serializable to be stored alongside the corresponding data.
+
+
