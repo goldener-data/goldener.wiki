@@ -57,5 +57,7 @@ Area\
 ConvexHull\
 Centroid\
 MeanIntensity\
-VarianceIntensity
+VarianceIntensity\
+NaturalLanguageDescription\
+HumanDescription
 
