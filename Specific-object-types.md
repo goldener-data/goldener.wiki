@@ -4,47 +4,48 @@ Depending on the type of data and the task the type of annotation can be quite d
 
 ## Image data
 
-ImageLabel
-BoundingBox
-Polygon
-Mask
+ImageLabel\
+BoundingBox\
+Polygon\
+Mask\
 Keypoints
 
 # Annotation related field
 
 ## Image data
 
-AnnotationId
-ImageId
-ImageSize
-BoundingBox
-Area
-ConvexHull
-Centroid
-MeanIntensity
+AnnotationId\
+ImageId\
+ImageSize\
+BoundingBox\
+Area\
+ConvexHull\
+Centroid\
+MeanIntensity\
 VarianceIntensity
 
 # Data related fields
 
 ## Image data
 
-LocalStorage
-Size
-MeanIntensity
+LocalStorage\
+Size\
+MeanIntensity\
 VarianceIntensity
 
 ## Embedding data
 
-EmbeddingId
-Vector
-VectorDim
-Label
-AnnotationId
-DataId
-DataLabels
-MapPos
-Closests
-Model
+EmbeddingId\
+Vector\
+VectorDim\
+Label\
+AnnotationId\
+DataId\
+DataLabels\
+MapPos\
+ImagePos\
+Closests\
+Model\
 DatastoreID
 
 
