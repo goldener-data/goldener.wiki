@@ -22,9 +22,11 @@ Closests\
 Model\
 DatastoreID
 
-# Annotation type
+# Annotation related fields
 
-## Image data
+## Annotation type
+
+### Image data
 
 ImageLabel\
 BoundingBox\
@@ -32,16 +34,18 @@ Polygon\
 Mask\
 Keypoints
 
-# Annotation criteria
+## Annotation criteria
+
+### Image data
 
 SizeWith\
 SizeHeight\
 Area\
-Aspect\
+Aspect
 
-# Annotation related fields
+## field
 
-## Image data
+### Image data
 
 AnnotationId\
 SizeCriteria\
