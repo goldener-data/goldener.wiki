@@ -13,16 +13,18 @@ In this page we define some Goldener features providing annotation teams to bett
 
 # Image (gold) data
 
-## Illustrate the class from samples
+## Illustrate a class
 
 ### Specification
 
 To make annotation, people needs to understand what the presence of a class means in terms aspect/pattern in the image. Depending on the target task, the simple presence of the pattern is not enough to trigger an annotation. In that case, people needs to apply some criteria to make sure the annotation is to be made.
 
-With this feature, Goldener aims to provide some illustration of the class leveraging the batch of reference data.
+With this feature, Goldener aims to provide some illustration of the class by leveraging a batch of reference data.
+
+### Algorithm design prevision
 
 * Input: 
-  * ref: the reference data
+  * ref: the reference data (access images and the associated annotations for the corresponding class)  
   * roi: mask defining the region of interest of annotations
   * n_smallest_size: int defining the number of images to sample starting from the smallest to biggest annotations
   * n_biggest_size: int defining the number of images to sample starting from the biggest to smallest annotations
@@ -32,8 +34,6 @@ With this feature, Goldener aims to provide some illustration of the class lever
 
 * Output:
   * Ref samples: the id of the selected samples
-
-### Algorithm design
 
 1. if annotation at the image level, go directly to 4
 
@@ -58,7 +58,27 @@ With this feature, Goldener aims to provide some illustration of the class lever
 
 8. Return ids of sampled images
 
+## Describe a class
+
+### Specification
+
+Most of annotation campaign starts from providing a specification document about the annotation to be made. This document is illustrated with some example of annotations (see [above](https://github.com/goldener-data/goldener/wiki/Help-humans-refining-your-gold-%28data%29/_edit#illustrate-the-class-from-samples)) and a description of the criteria (aspect, size, location). 
+
+With this feature, Goldener aims to provide a natural language description of a class by leveraging some samples and their annotations.
+
+### Algorithm design prevision
 
 
+* Input: 
+  * ref: the reference data (ability to filter the image per class, access the associated annotations for the corresponding class)  
+  * roi: mask defining the region of interest of annotations
+  * n_smallest_size: int defining the number of images to sample starting from the smallest to biggest annotations
+  * n_biggest_size: int defining the number of images to sample starting from the biggest to smallest annotations
+  * n_average_size: int defining the number of images to sample starting from the median size among annotations and selecting to the difference then
+  * n_closest: int defining the number of images to sample starting from the closest to farthest from the average embedding vector
+  * n_farthest: int defining the number of images to sample starting from the farthest to closest from the average embedding vector
+
+* Output:
+  * class description in natural language giving explanation about aspect, way to annotate and minimal size information
 
 
