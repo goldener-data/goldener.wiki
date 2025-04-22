@@ -70,15 +70,20 @@ With this feature, Goldener aims to provide a natural language description of a 
 
 
 * Input: 
-  * ref: the reference data (ability to filter the image per class, access the associated annotations for the corresponding class)  
-  * roi: mask defining the region of interest of annotations
-  * n_smallest_size: int defining the number of images to sample starting from the smallest to biggest annotations
-  * n_biggest_size: int defining the number of images to sample starting from the biggest to smallest annotations
-  * n_average_size: int defining the number of images to sample starting from the median size among annotations and selecting to the difference then
-  * n_closest: int defining the number of images to sample starting from the closest to farthest from the average embedding vector
-  * n_farthest: int defining the number of images to sample starting from the farthest to closest from the average embedding vector
+  * ref: the reference data (access images and the associated annotations for the corresponding class)
 
 * Output:
   * class description in natural language giving explanation about aspect, way to annotate and minimal size information
 
+1. If annotation at the image level, go directly to 3
+
+2. If there is a dimensional criteria, generate information about the min or max size to annotate and use a VLM to define where to start and stop measuring
+
+3. For all annotations, if there is a aspect criteria, extract the corresponding zone in the image
+
+4. For all annotations, if there is a aspect criteria, Run a vision language model (VLM) to generate a visual description of the annotation
+
+5. Run a language model to make a summary from all natural language descriptions
+
+6. Merge the dimensional and aspect criteria description
 
