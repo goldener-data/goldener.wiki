@@ -46,19 +46,21 @@ With this feature, Goldener aims to provide some illustration of the class by le
   2.2. n_biggest_size > 0: get the indices of the biggest annotations\
   2.3. n_average_size > 0: get the indices of the annotations around the median size
 
-4. Define features types depending on annotations:\
+4. Define embedding types depending on ref set annotations:\
    * Image level only: image embedding vector\
    * Pixel level: patch embedding vectors
 
-5. Compute the average embedding vector from all embedding vectors from annotations
+5. Compute embedding for ref set and update the corresponding fields in the ref set
 
-6. Sample from distance to average embedding vector:\
-  6.1. n_closest > 0: get the image wise indices of the closest embedding vectors\
-  6.2. n_biggest_size > 0: get the image indices of the biggest embedding vectors
+6. Compute the average embedding vector from all embedding vectors from annotations
 
-7. Remove duplicate
+7. Sample from distance to average embedding vector:\
+  7.1. n_closest > 0: get the image wise indices of the closest embedding vectors\
+  7.2. n_biggest_size > 0: get the image indices of the biggest embedding vectors
 
-8. Modify the corresponding fields in the ref data
+8. Remove duplicate
+
+9. Modify the corresponding fields in the ref data
 
 ## Describe a class
 
@@ -94,13 +96,42 @@ With this feature, Goldener aims to provide a natural language description of a 
 8. Modify the corresponding fields in the ref data
 
 
-## Compare with reference
+## Spot annotation mistake
 
 ### Specification
 
+During an annotation campaign it is quite easy to select the wrong annotation class while annotating hundreds of images a day.
 
+With this feature, Goldener aims to provide a way to sort newly annotated data regarding their difference with the most look alike annotation among the annotations of the same class among a batch of reference data.
 
 ### Algorithm design prevision
 
+* Input: 
+  * ref: the reference data (access images and the associated annotations for the corresponding class)
+  * to_review: the newly annotated data (access images and the associated annotations for the corresponding class)
+
+* Output:
+  * Fill out the to_review data with the respective fields indicating the closest embeddings in the ref
+
+1. Define embedding types depending on ref set annotations:\
+   * Image level only: image embedding vector\
+   * Pixel level: patch embedding vectors
+
+2. Compute embedding for ref set and update the corresponding fields in the ref set
+
+3 Compute embedding for to_review set an update the corresponding fields in the to_review set
+
+4. Compute similarity search from ref set on every sample of to_review set
+
+5. Modify the corresponding fields in the to_review data
+
+6. Allow to sort images of a given class from the farthest to the closest of reference sample of the same class 
+
+
+## Propose annotation label
+
+### Specification
+
+During an annotation campaign, it can accelerate the work of annotators to focus on samples of the same 
 
 
