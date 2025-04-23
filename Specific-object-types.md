@@ -27,7 +27,8 @@ ImageVarianceIntensity
 
 ModelId\
 ModelName\
-ModelWeightsLocalStorage
+ModelWeightsLocalStorage\
+Transform
 
 
 ## Embedding data
