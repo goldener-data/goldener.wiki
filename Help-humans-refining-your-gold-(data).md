@@ -100,7 +100,7 @@ With this feature, Goldener aims to provide a natural language description of a 
 
 ### Specification
 
-During an annotation campaign it is quite easy to select the wrong annotation class while annotating hundreds of images a day.
+During an annotation campaign it is quite easy to select the wrong annotation class while annotating hundreds of images a day. Those mistake will penalize either the training efficiency or the test results analysis.
 
 With this feature, Goldener aims to provide a way to sort newly annotated data regarding their difference with the most look alike annotation among the annotations of the same class among a batch of reference data.
 
@@ -119,7 +119,7 @@ With this feature, Goldener aims to provide a way to sort newly annotated data r
 
 2. Compute embedding for ref set and update the corresponding fields in the ref set
 
-3 Compute embedding for to_review set an update the corresponding fields in the to_review set
+3. Compute embedding for to_review set and update the corresponding fields in the to_review set
 
 4. Compute similarity search from ref set on every sample of to_review set
 
@@ -128,10 +128,39 @@ With this feature, Goldener aims to provide a way to sort newly annotated data r
 6. Allow to sort images of a given class from the farthest to the closest of reference sample of the same class 
 
 
-## Propose annotation label
+## Propose samples for a label
 
 ### Specification
 
-During an annotation campaign, it can accelerate the work of annotators to focus on samples of the same 
+During an annotation campaign, it can both accelerate the process and ensure a better annotation quality if the same people are focusing on the same class annotations. When the dataset are too much imbalance it can as well be a good thing to push for the annotations of new sample of some class.
+
+With this feature, Goldener aims to provide a way to sort not annotated data regarding their similarity with the most look alike annotation among the annotations of a class among a batch of reference data.
+
+### Algorithm design prevision
+
+* Input: 
+  * ref: the reference data (access images and the associated annotations for the corresponding class)
+  * to_sort: the not annotated data (access images and the associated annotations for the corresponding class)
+
+* Output:
+  * Fill out the to_sort data with the respective fields indicating the closest embeddings in the ref
+
+1. Define embedding types depending on ref set annotations:\
+   * Image level only: image embedding vector\
+   * Pixel level: patch embedding vectors
+
+2. Compute embedding for ref set and update the corresponding fields in the ref set
+
+3. Compute embedding for to_sort set and update the corresponding fields in the to_sort set
+
+4. Compute similarity search from ref set on every sample of to_sort set
+
+5. Modify the corresponding fields in the to_sort data
+
+6. Allow to sort images of a given class from the closest to the farthest of reference sample of the class 
+
+
+
+
 
 
