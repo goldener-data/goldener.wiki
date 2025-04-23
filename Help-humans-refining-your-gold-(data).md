@@ -35,7 +35,7 @@ With this feature, Goldener aims to provide some illustration of the class by le
   * n_farthest: int defining the number of images to sample starting from the farthest to closest from the average embedding vector
 
 * Output:
-  * Ref samples: the id of the selected samples
+  * Fill out the ref data with the respective fields indicating annotation selection
 
 1. if annotation at the image level, go directly to 4
 
@@ -58,7 +58,7 @@ With this feature, Goldener aims to provide some illustration of the class by le
 
 7. Remove duplicate
 
-8. Return ids of sampled images
+8. Modify the corresponding fields in the ref data
 
 ## Describe a class
 
@@ -75,17 +75,21 @@ With this feature, Goldener aims to provide a natural language description of a 
   * ref: the reference data (access images and the associated annotations for the corresponding class)
 
 * Output:
-  * class description in natural language giving explanation about aspect, way to annotate and minimal size information
+  * Fill out the ref data with the respective fields indicating natural language description
 
 1. If annotation at the image level, go directly to 3
 
 2. If there is a dimensional criteria, generate information about the min or max size to annotate and use a VLM to define where to start and stop measuring
 
-3. For all annotations, if there is a aspect criteria, extract the corresponding zone in the image
+3. For all annotations, if there is an aspect criteria, extract the corresponding zone in the image
 
-4. For all annotations, if there is a aspect criteria, Run a vision language model (VLM) to generate a visual description of the annotation
+4. For all annotations, if there is an aspect criteria, run a vision language model (VLM) to generate a visual description of the annotation
 
-5. Run a language model to make a summary from all natural language descriptions
+8. For all annotations, if there is an aspect criteria, modify the corresponding fields in the ref data
 
-6. Merge the dimensional and aspect criteria description
+5. if there is an aspect criteria, run a language model to make a summary from all natural language descriptions
+
+6. Merge the dimensional and aspect criteria descriptions
+
+8. Modify the corresponding fields in the ref data
 
