@@ -24,5 +24,5 @@ One way to optimize the average speed of a feature is to not initialize/train th
 
 # Adaptability
 
-All Goldener's Features are designed to maximize the average speed of the different features (see [above](https://github.com/goldener-data/goldener/wiki/Design-principles#speed-optimization)). However, in order to allow users to maintain their own way to handle computation, the main function/method allowing to compute all feature must be as much as possible exposed publicly.
+All Goldener's Features are designed to maximize the average speed of the different features (see [above](https://github.com/goldener-data/goldener/wiki/Design-principles#speed-optimization)). However, in order to allow users to maintain their own way to handle computation, the main function/method allowing to compute all feature must be as much as possible exposed publicly. For really important features, Goldener is even proposing some utilities allowing to run them fully without the Goldener constraints.
 
