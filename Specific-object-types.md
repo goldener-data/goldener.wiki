@@ -73,7 +73,10 @@ Aspect
 LabelId\
 LabelName\
 SizeCriteria\
-AspectCriteria
+AspectCriteria\
+NaturalLanguageDescription\
+NaturalLanguageDescriptionModelId\
+HumanDescription
 
 ## Annotation object fields
 
@@ -84,6 +87,7 @@ LabelId\
 DataId\
 DataShape\
 NaturalLanguageDescription\
+NaturalLanguageDescriptionModelId\
 HumanDescription\
 IsIllustration\
 BoundingBox\
