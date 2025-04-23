@@ -43,7 +43,8 @@ AnnotationId\
 LabelId\
 TensorShape\
 TensorPos\
-DataPos
+DataPos\
+Closest
 
 
 # Annotation related fields
