@@ -1,26 +1,49 @@
+Warning: This page is used to plan next development, it can be outdated and should not be considered as code documentation.
+
+# Main related fields
+
+DatasetStoreID\
+DatasetStoreLocalStorage
+
+# Dataset store related fields
+
+DatasetStoreID\
+DataStoreLocalStorage\
+AnnotationStoreLocalStorage\
+EmbeddingStoreLocalStorage
+
+
 # Data related fields
 
 ## Image data
 
-LocalStorage\
-Size\
-MeanIntensity\
-VarianceIntensity
+DataId\
+DataLocalStorage\
+DataShape\
+ImageMeanIntensity\
+ImageVarianceIntensity
+
+## Model data
+
+ModelId\
+ModelName\
+ModelWeightsLocalStorage
+
 
 ## Embedding data
 
+DataId\
+ModelId\
 EmbeddingId\
 Vector\
 VectorDim\
-Label\
+DataHasLabels\
 AnnotationId\
-DataId\
-ImageHasLabels\
-MapPos\
-ImagePos\
-Closests\
-Model\
-DatastoreID
+LabelId\
+TensorShape\
+TensorPos\
+DataPos
+
 
 # Annotation related fields
 
@@ -43,21 +66,31 @@ SizeHeight\
 Area\
 Aspect
 
-## field
+## Annotation label fields
+
+### Image data
+
+LabelId\
+LabelName\
+SizeCriteria\
+AspectCriteria
+
+## Annotation object fields
 
 ### Image data
 
 AnnotationId\
-SizeCriteria\
-AspectCriteria\
-ImageId\
-ImageSize\
+LabelId\
+DataId\
+DataShape\
+NaturalLanguageDescription\
+HumanDescription\
+IsIllustration\
 BoundingBox\
 Area\
 ConvexHull\
 Centroid\
 MeanIntensity\
-VarianceIntensity\
-NaturalLanguageDescription\
-HumanDescription
+VarianceIntensity
+
 
