@@ -46,8 +46,8 @@ With this feature, Goldener aims to provide some illustration of the class by le
   2.2. n_biggest_size > 0: get the indices of the biggest annotations\
   2.3. n_average_size > 0: get the indices of the annotations around the median size
 
-4. Define embedding types depending on ref set annotations:\
-   * Image level only: image embedding vector\
+4. Define embedding types depending on ref set annotations:
+   * Image level only: image embedding vector
    * Pixel level: patch embedding vectors
 
 5. Compute embedding for ref set and update the corresponding fields in the ref set
@@ -113,8 +113,8 @@ With this feature, Goldener aims to provide a way to sort newly annotated data r
 * Output:
   * Fill out the to_review data with the respective fields indicating the closest embeddings in the ref
 
-1. Define embedding types depending on ref set annotations:\
-   * Image level only: image embedding vector\
+1. Define embedding types depending on ref set annotations:
+   * Image level only: image embedding vector
    * Pixel level: patch embedding vectors
 
 2. Compute embedding for ref set and update the corresponding fields in the ref set
@@ -145,8 +145,8 @@ With this feature, Goldener aims to provide a way to sort not annotated data reg
 * Output:
   * Fill out the to_sort data with the respective fields indicating the closest embeddings in the ref
 
-1. Define embedding types depending on ref set annotations:\
-   * Image level only: image embedding vector\
+1. Define embedding types depending on ref set annotations:
+   * Image level only: image embedding vector
    * Pixel level: patch embedding vectors
 
 2. Compute embedding for ref set and update the corresponding fields in the ref set
@@ -157,7 +157,8 @@ With this feature, Goldener aims to provide a way to sort not annotated data reg
 
 5. Modify the corresponding fields in the to_sort data
 
-6. Allow to sort images of a given class from the closest to the farthest of reference sample of the class 
+6. Allow to sort images of a given class from the closest to the farthest of reference sample of the class
+
 
 
 
