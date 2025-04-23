@@ -1,3 +1,5 @@
+Warning: This page is used to plan next development, it can be outdated and should not be considered as code documentation.
+
 # Context
 
 Annotations are keys is the deployment (training) and benchmarking (test) of AI pipelines.
