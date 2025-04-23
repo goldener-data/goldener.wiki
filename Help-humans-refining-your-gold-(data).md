@@ -93,3 +93,14 @@ With this feature, Goldener aims to provide a natural language description of a 
 
 8. Modify the corresponding fields in the ref data
 
+
+## Compare with reference
+
+### Specification
+
+
+
+### Algorithm design prevision
+
+
+
