@@ -11,7 +11,9 @@ During most of high scale projects, the annotation of data is handled by annotat
 At the end, the annotation process is always costly and is often a bottleneck in the release of impactful pipelines.
 Optimizing the quality meaning reducing the time to impact, having the right tools to onboard and guide annotation team is key.
 
-In this page we define some Goldener features providing annotation teams to better appreciate the different class to annotate. We make the assumption that a batch of reference data per class is already available.
+In this page we define some Goldener features allowing annotation teams to provide high quality annotations. 
+
+We make the assumption that a batch of reference data per class is already available.
 
 # Image (gold) data
 
