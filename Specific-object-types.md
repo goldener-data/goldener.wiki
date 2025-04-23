@@ -73,11 +73,13 @@ Aspect
 
 LabelId\
 LabelName\
-SizeCriteria\
-AspectCriteria\
 NaturalLanguageDescription\
 NaturalLanguageDescriptionModelId\
-HumanDescription
+HumanDescription\
+IsReference\
+SizeCriteria\
+AspectCriteria
+
 
 ## Annotation object fields
 
