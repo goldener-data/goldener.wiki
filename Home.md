@@ -8,3 +8,5 @@ The different pages of this wiki can be:
 - some constraints to apply when designing new features
 - some type definitions
 - some feature description
+
+Warning, most of them are used to define some hypothetical mid long term requirements driving the coding process. Thus they should not be taken as an official documentation and might be outdated 
