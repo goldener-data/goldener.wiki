@@ -99,6 +99,9 @@ Area\
 ConvexHull\
 Centroid\
 MeanIntensity\
-VarianceIntensity
+VarianceIntensity\
+Model\
+Score\
+RefId\
 
 
