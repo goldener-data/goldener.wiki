@@ -102,6 +102,6 @@ MeanIntensity\
 VarianceIntensity\
 Model\
 Score\
-RefId\
+RefId
 
 
