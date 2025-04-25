@@ -28,7 +28,8 @@ ImageVarianceIntensity
 ModelId\
 ModelName\
 ModelWeightsLocalStorage\
-Transform
+Transform\
+Config\
 
 
 ## Embedding data
@@ -100,8 +101,8 @@ ConvexHull\
 Centroid\
 MeanIntensity\
 VarianceIntensity\
-Model\
-Score\
-RefId
+ModelId\
+RefId\
+Score
 
 
