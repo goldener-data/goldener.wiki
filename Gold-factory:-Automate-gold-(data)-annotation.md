@@ -46,9 +46,9 @@ the pixel details:
 - they are only providing bounding box annotations 
 - or their segmentation skills are not fully adapted to the situation
 
-To fix these imperfection, model specialized in zero-shot segmentation can be use to obtain accurate mask annotations.
+To fix these imperfection, model specialized in zero-shot segmentation can be used to obtain accurate mask annotations.
 
-With this feature, Goldener aims to provide a way to refine the prediction of a foundational model by applying a zero-shot segmentation model on top of it.
+With this feature, Goldener aims to provide a way to refine/augment the prediction of a foundational model by applying a zero-shot segmentation model on top of it. It allows user to achieve more accurate pixel level annotations.
 
 ### Algorithm design prevision
 
@@ -70,8 +70,46 @@ With this feature, Goldener aims to provide a way to refine the prediction of a 
 
 5. Run the foundational model on the to_annotate data
 
-6. Run the segmentation model from the foundational model output for the to_annotate by using the settings obtained from ref
+6. Run the segmentation model from the foundational model output for the to_annotate data by using the settings obtained from ref
 
 7. Modify the corresponding fields in the to_annotate data
 
+
+##  Segment from anomaly detection output
+
+### Specification
+
+Here we restrict ourselves to anomaly detection at the pixel level (image level classifiers or vision language models with poor activation maps are excluded).
+
+Anomaly detectors are powerful to identify in images the zones coming from outside the training set distribution. These zones are really interesting because they are highlighting potential blind spots in the current annotated data. However, most of the time the segmentation predictions (pixel level) are quite poor. To fix these imperfection, model specialized in zero-shot segmentation can be used to obtain accurate mask annotations. In addition, an anomaly detection pipeline is not allowing to access the class information. Leveraging reference is then required to provide a full annotation of the data.
+
+With this feature, Goldener aims to provide a way to make annotation proposal based on anomaly detection and zero-shot segmentation model.
+
+### Algorithm design prevision
+
+* Input: 
+  * ref: the reference data (access images and the associated annotations for the corresponding class)
+  * to_annotate: the not annotated data (access images and the associated annotations for the corresponding class)
+
+* Output:
+  * Fill out the to_annotate data with the respective fields indicating the new annotations
+
+
+1. Train the anomaly detection pipeline from the ref data having no annotation
+
+2. Run anomaly detection pipeline on the annotated data in the ref set
+
+3. Define the thresholds allowing to detect all the annotations in the ref set
+
+4. Run the segmentation model from anomalous patches spotted by the anomaly detector
+
+5. Select the segmentation output maximizing the overlap with the ref annotation
+
+6. Run anomaly detection pipeline on the to_annotated data
+
+7. Run the segmentation model from anomalous patches spotted by the anomaly detector with the settings identified with the ref data
+
+8. Find the closest patch among all annotated ones in the ref set and assign it the class
+
+8. Modify the corresponding fields in the to_annotate data
 
