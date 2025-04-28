@@ -30,6 +30,8 @@ ModelName\
 ModelWeightsLocalStorage\
 Transform\
 Config\
+RefData\
+Training
 
 
 ## Embedding data
